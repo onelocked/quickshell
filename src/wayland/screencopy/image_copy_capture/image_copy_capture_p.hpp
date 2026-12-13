@@ -5,6 +5,7 @@
 #include <qrect.h>
 #include <qtclasshelpermacros.h>
 #include <qwayland-ext-image-copy-capture-v1.h>
+#include <qwayland-ext-image-capture-source-v1.h>
 
 #include "../manager.hpp"
 
@@ -16,7 +17,7 @@ class IccScreencopyContext
     , public QtWayland::ext_image_copy_capture_frame_v1 {
 
 public:
-	IccScreencopyContext(::ext_image_copy_capture_session_v1* session);
+	IccScreencopyContext(::ext_image_copy_capture_session_v1* session, ::ext_image_capture_source_v1* source = nullptr);
 	~IccScreencopyContext() override;
 	Q_DISABLE_COPY_MOVE(IccScreencopyContext);
 
@@ -46,6 +47,7 @@ private:
 	bool capturePending = false;
 	QRect damage;
 	QRect lastDamage;
+	::ext_image_capture_source_v1* source;
 };
 
 } // namespace qs::wayland::screencopy::icc

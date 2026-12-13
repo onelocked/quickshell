@@ -25,6 +25,9 @@ class ScreencopyView: public QQuickItem {
 	///   or both `ext-image-copy-capture-v1` and `ext-capture-source-v1`.
 	/// - @@Quickshell.Wayland.Toplevel - A toplevel window.
 	///   Requires a compositor that supports `hyprland-toplevel-export-v1`.
+	/// - @@Quickshell.Hyprland.HyprlandWorkspace - A Hyprland workspace.
+	///   Requires a compositor that supports `hyprland-workspace-image-capture-source-v1`
+	///   and `ext-image-copy-capture-v1`. Captures windows only; layer-shell surfaces are excluded.
 	Q_PROPERTY(QObject* captureSource READ captureSource WRITE setCaptureSource NOTIFY captureSourceChanged);
 	/// If true, the system cursor will be painted on the image. Defaults to false.
 	Q_PROPERTY(bool paintCursor READ paintCursors WRITE setPaintCursors NOTIFY paintCursorsChanged);

@@ -119,6 +119,13 @@ if (WAYLAND_TOPLEVEL_MANAGEMENT)
 	list(APPEND WAYLAND_MODULES Quickshell.Wayland._ToplevelManagement)
 endif()
 
+add_subdirectory(windowmanager)
+
+# before screencopy: hyprland_workspace_capture links quickshell-hyprland-ipc
+if (HYPRLAND)
+	add_subdirectory(hyprland)
+endif()
+
 if (SCREENCOPY)
 	add_subdirectory(buffer)
 	add_subdirectory(screencopy)
@@ -126,9 +133,6 @@ if (SCREENCOPY)
 endif()
 
 
-if (HYPRLAND)
-	add_subdirectory(hyprland)
-endif()
 
 add_subdirectory(background_effect)
 list(APPEND WAYLAND_MODULES Quickshell.Wayland._BackgroundEffect)
@@ -142,7 +146,6 @@ list(APPEND WAYLAND_MODULES Quickshell.Wayland._IdleNotify)
 add_subdirectory(shortcuts_inhibit)
 list(APPEND WAYLAND_MODULES Quickshell.Wayland._ShortcutsInhibitor)
 
-add_subdirectory(windowmanager)
 
 # widgets for qmenu
 target_link_libraries(quickshell-wayland PRIVATE

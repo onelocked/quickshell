@@ -12,7 +12,7 @@ class ScreencopyContext: public QObject {
 	Q_OBJECT;
 
 public:
-	[[nodiscard]] buffer::WlBufferSwapchain& swapchain() { return this->mSwapchain; }
+	[[nodiscard]] virtual buffer::WlBufferSwapchain& swapchain() { return this->mSwapchain; }
 	virtual void captureFrame() = 0;
 
 signals:

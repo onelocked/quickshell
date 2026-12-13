@@ -21,6 +21,11 @@
 #include "hyprland_screencopy/hyprland_screencopy.hpp"
 #endif
 
+#if SCREENCOPY_HYPRLAND_WORKSPACE_ENABLED
+#include "../hyprland/ipc/workspace.hpp"
+#include "hyprland_workspace_capture/hyprland_workspace_capture.hpp"
+#endif
+
 namespace qs::wayland::screencopy {
 
 ScreencopyContext* ScreencopyManager::createContext(QObject* object, bool paintCursors) {
@@ -48,6 +53,13 @@ ScreencopyContext* ScreencopyManager::createContext(QObject* object, bool paintC
 		auto* manager = hyprland::HyprlandScreencopyManager::instance();
 		if (manager->isActive()) {
 			return manager->captureToplevel(toplevel->implHandle(), paintCursors);
+		}
+#endif
+#if SCREENCOPY_HYPRLAND_WORKSPACE_ENABLED
+	} else if (auto* workspace = qobject_cast<qs::hyprland::ipc::HyprlandWorkspace*>(object)) {
+		auto* manager = hyprland_workspace::HyprlandWorkspaceCaptureManager::instance();
+		if (manager->isActive()) {
+			return manager->captureWorkspace(workspace, paintCursors);
 		}
 #endif
 	}

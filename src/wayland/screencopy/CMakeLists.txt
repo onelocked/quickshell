@@ -28,6 +28,13 @@ if (SCREENCOPY_HYPRLAND_TOPLEVEL)
 	list(APPEND SCREENCOPY_MODULES quickshell-wayland-screencopy-hyprland)
 endif()
 
+set(SCREENCOPY_HYPRLAND_WORKSPACE_ENABLED OFF)
+if (SCREENCOPY_ICC_effective AND HYPRLAND_IPC_effective AND WAYLAND_TOPLEVEL_MANAGEMENT_effective AND SCREENCOPY_HYPRLAND_WORKSPACE_effective)
+	add_subdirectory(hyprland_workspace_capture)
+	list(APPEND SCREENCOPY_MODULES quickshell-wayland-screencopy-hyprland-workspace)
+	set(SCREENCOPY_HYPRLAND_WORKSPACE_ENABLED ON)
+endif()
+
 configure_file(build.hpp.in build.hpp @ONLY)
 target_include_directories(quickshell-wayland-screencopy PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 
